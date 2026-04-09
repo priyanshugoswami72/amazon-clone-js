@@ -25,8 +25,10 @@ priceCents: 799
 }
 ];
 
+let productsHTML = '';
+
 products.forEach((product)=>{
-    const html = `
+    productsHTML += `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -41,12 +43,12 @@ products.forEach((product)=>{
             <img class="product-rating-stars"
               src="images/ratings/rating-${product.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
-              87
+              ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $10.90
+            $${(product.priceCents / 100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
@@ -77,3 +79,5 @@ products.forEach((product)=>{
         </div>
     `;
 });
+
+document.querySelector('.js-products-grid').innerHTML = productsHTML; 
