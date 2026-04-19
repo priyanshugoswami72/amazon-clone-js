@@ -1,4 +1,5 @@
-import {cart} from '../data/cart.js';
+import {cart} from '../data/cart.js'; 
+import{products} from '../data/products.js';
 
 let productsHTML = '';
 
@@ -13,7 +14,7 @@ products.forEach((product)=>{
           <div class="product-name limit-text-to-2-lines">
             ${product.name}
           </div>
-           
+
           <div class="product-rating-container">
             <img class="product-rating-stars"
               src="images/ratings/rating-${product.rating.stars * 10}.png">
@@ -104,4 +105,10 @@ process = true;
 document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
   });
 }); 
+
+
+
+
+
+
 
