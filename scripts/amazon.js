@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js'; 
+import {cart, addToCart} from '../data/cart.js'; 
 import{products} from '../data/products.js';
 
 let productsHTML = '';
@@ -57,55 +57,31 @@ products.forEach((product)=>{
     `;
 });
 
+function updateCartQuantity(){
+        let cartQuantity = 0;
+    cart.forEach((cartItem)=>{
+      cartQuantity += cartItem.quantity;});
+
+document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+}
+
 document.querySelector('.js-products-grid').innerHTML = productsHTML; 
 
-
 let timeId;
+
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=>{
 
 button.addEventListener('click',()=>{
 const productId = button.dataset.productId;
 
-    const selectedQuantity = document.querySelector(`.js-quantity-selector-${productId}`).value;
+addToCart(productId);
+updateCartQuantity();
 
-    let matchingIteam;
+document.querySelector(`.js-added-to-cart-${productId}`).classList.add('added-to-cart-classList');
 
-    cart.forEach((item)=>{
-      if(productId === item.productId){
-          matchingIteam = item;
-      }});
-
-      if(matchingIteam){
-        matchingIteam.quantity += Number(selectedQuantity);
-       }
-      else{
-        
-    cart.push({productId: productId,
-        quantity: Number(selectedQuantity)
-    });}
-
-    document.querySelector(`.js-added-to-cart-${productId}`).classList.add('added-to-cart-classList');
-
-
- 
-clearTimeout(timeId);
-
-timeId = setTimeout(() => {document.querySelector(`.js-added-to-cart-${productId}`).classList.remove('added-to-cart-classList');
-process = false;},2000);
-process = true;
-
-
-
-
-    let cartQuantity = 0;
-    cart.forEach((item)=>{
-      cartQuantity += item.quantity;});
-
-document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
   });
 }); 
-
 
 
 
